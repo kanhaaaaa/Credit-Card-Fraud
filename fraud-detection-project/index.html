@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Fraud Detection AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>🛡️ Credit Card Fraud Detection AI</h1>
+    <p>Advanced ML-based system to detect fraudulent transactions in real-time</p>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <!-- Input Card -->
+      <div class="card">
+        <h2><span class="icon">💳</span> Analyze Transaction</h2>
+        <div class="form-group">
+          <label>Transaction Amount ($)</label>
+          <input type="number" id="amount" placeholder="e.g. 150.50" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label>Time of Day (0-23 hours)</label>
+          <input type="number" id="time" placeholder="e.g. 14" min="0" max="23">
+        </div>
+        <div class="form-group">
+          <label>Merchant Category</label>
+          <select id="merchant">
+            <option value="">-- Select Category --</option>
+            <option value="grocery">Grocery Store</option>
+            <option value="gas">Gas Station</option>
+            <option value="restaurant">Restaurant</option>
+            <option value="hotel">Hotel/Travel</option>
+            <option value="online">Online Shopping</option>
+            <option value="casino">Casino/Gambling</option>
+            <option value="atm">ATM Withdrawal</option>
+            <option value="foreign">Foreign Exchange</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Days Since Last Transaction</label>
+          <input type="number" id="days-last" placeholder="e.g. 3" min="0" max="365">
+        </div>
+        <div class="form-group">
+          <label>Distance from Home (miles)</label>
+          <input type="number" id="distance" placeholder="e.g. 5.2" step="0.1" min="0">
+        </div>
+        <div class="form-group">
+          <label>Transaction Count (30 days)</label>
+          <input type="number" id="tx-count" placeholder="e.g. 12" min="0" max="100">
+        </div>
+        <button onclick="analyzeFraud()">🔍 Analyze Transaction</button>
+      </div>
+
+      <!-- Model Info Card -->
+      <div class="card">
+        <h2><span class="icon">🤖</span> ML Model Details</h2>
+        <div style="line-height: 1.8; font-size: 0.95em;">
+          <strong>Algorithm:</strong> Random Forest + Gradient Boosting + Logistic Regression Ensemble<br><br>
+          <strong>Training Dataset:</strong> 10000 transactions (50% fraud)<br><br>
+          <strong>Models:</strong>
+          <ul style="margin-top: 8px; margin-left: 16px;">
+            <li>Random Forest (100 trees)</li>
+            <li>Gradient Boosting (100 trees)</li>
+            <li>Logistic Regression</li>
+          </ul>
+          <br>
+          <strong>Features Used:</strong>
+          <ul style="margin-top: 8px; margin-left: 16px;">
+            <li>Transaction amount</li>
+            <li>Time of transaction</li>
+            <li>Merchant category</li>
+            <li>Days since last transaction</li>
+            <li>Distance from home</li>
+            <li>Transaction frequency</li>
+          </ul>
+          <div class="alert-section" style="margin-top: 16px;">
+            <div class="alert-title">ℹ️ Model Info</div>
+            <div class="alert-content">This model uses ensemble learning to detect fraudulent transactions based on multiple features and historical patterns.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="result-card" id="result-card">
+      <h2 style="margin-bottom: 16px;">📊 Prediction Results</h2>
+      
+      <div id="prediction-banner"></div>
+      
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Fraud Risk Score</div>
+          <div class="stat-value" id="risk-score">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Confidence Level</div>
+          <div class="stat-value" id="confidence">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Model Prediction</div>
+          <div class="stat-value" id="prediction-label">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Action Required</div>
+          <div class="stat-value" id="action-label">-</div>
+        </div>
+      </div>
+
+      <div>
+        <strong>Risk Meter:</strong>
+        <div class="risk-meter">
+          <div class="risk-fill" id="risk-fill" style="width: 0%;">0%</div>
+        </div>
+      </div>
+
+      <div id="analysis-section" style="margin-top: 24px; padding-top: 24px; border-top: 2px solid var(--color-border);">
+        <h3 style="color: var(--color-text); margin-bottom: 12px;">📈 Model Predictions</h3>
+        <table class="transaction-table">
+          <tr>
+            <th>Model</th>
+            <th>Fraud Probability</th>
+          </tr>
+          <tr>
+            <td>Random Forest</td>
+            <td id="analysis-rf">-</td>
+          </tr>
+          <tr>
+            <td>Gradient Boosting</td>
+            <td id="analysis-gb">-</td>
+          </tr>
+          <tr>
+            <td>Logistic Regression</td>
+            <td id="analysis-lr">-</td>
+          </tr>
+          <tr style="background: #f0f0f0; font-weight: bold;">
+            <td>Ensemble (Average)</td>
+            <td id="analysis-ensemble">-</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="margin-top: 24px; padding: 16px; background: var(--color-bg); border-radius: 8px; border-left: 4px solid var(--color-primary);">
+        <strong>Recommendation:</strong>
+        <p id="recommendation" style="margin-top: 8px; color: var(--color-text-light);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
